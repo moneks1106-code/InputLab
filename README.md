@@ -10,6 +10,13 @@ I build it alone, in my spare time. It started as a mouse tester, then came a co
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm).
 
+**Prefer to watch?** Here is the full video guide:
+
+<p align="center">
+  <a href="https://youtu.be/yhFDQ3e_1oI"><img src="https://img.youtube.com/vi/yhFDQ3e_1oI/maxresdefault.jpg" width="640" alt="Video: Is Your 8000 Hz Mouse Really Delivering 8000 Hz? Measure It (InputLab Full Guide)"></a><br>
+  <a href="https://youtu.be/yhFDQ3e_1oI"><img src="https://img.shields.io/badge/Watch_the_full_guide-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="36" alt="Watch the full guide on YouTube"></a>
+</p>
+
 ## Download and run
 
 1. Get the latest `InputLab-vX.Y.Z-win-x64.zip` from [Releases](../../releases).
