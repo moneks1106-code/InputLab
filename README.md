@@ -6,7 +6,7 @@ Most testers print one number, the polling rate. That number usually looks fine 
 
 I build it alone, in my spare time. It started as a mouse tester, then came a controller tester, and since October 2026 both are one app. A lot of what is in it today exists because people ran it on their own PCs and told me what they saw, what confused them and where it was wrong.
 
-**Version 1.5.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
+**Version 1.6.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm).
 
@@ -142,7 +142,7 @@ Mice
 
 System
 
-- The USB map knows what Windows reports. Whether a USB controller sits in the CPU or the chipset is an estimate. It cannot know where a socket sits on your case unless you tell it, and a front-panel cable shows up as a hub.
+- The USB map knows what Windows reports. Whether a USB controller sits in the CPU or the chipset is an estimate from its place among the PC's PCI devices. It cannot know where a socket sits on your case unless you tell it, and a front-panel cable shows up as a hub.
 - USB timing needs administrator rights for each recorded test and covers USB devices on Windows' current USB stack (not Bluetooth, not very old USB 2 controllers). Its USB-side times come from Windows' USB stack, not from the cable. Recording adds a little work to the path it watches; the tab tells you when a run looks disturbed by it.
 - Interrupts: a desktop measurement shows less load than a game. Firmware interrupts are invisible to Windows and show up only as waits nobody can explain. A layout takes effect after a restart. PCs with more than 64 logical processors are not supported.
 - For most power settings no published measurement shows an effect on input latency. The Power view says so, and suggests a test before and after.
@@ -158,7 +158,7 @@ General
 
 ## Every tab in detail
 
-**Home.** Hardware (CPU, graphics card and driver, memory, board and BIOS, Windows, displays), the Windows settings that matter for games (power plan, Energy Saver, Game Mode, Game Bar recording, GPU scheduling, display rate, mouse acceleration, Memory Integrity, the Windows timer and more), the drivers your mouse's reports pass through, the BIOS points Windows cannot read, and small views of the USB map, the cores and your last runs. **Copy summary** puts it on the clipboard as text, without your PC or user name.
+**Home.** Hardware (CPU, graphics card and driver, memory, board and BIOS, Windows, displays), the Windows settings that matter for games (power plan, Energy Saver, Game Mode, Game Bar recording, GPU scheduling, display rate, mouse acceleration, Memory Integrity, the Windows timer and more), the drivers your mouse's reports pass through, the BIOS points Windows cannot read, and small views of the USB map, the cores and your last runs. A click on the top opens one list of everything to fix and to look at. **Copy summary** puts it on the clipboard as text, without your PC or user name.
 
 **Mouse.**
 
