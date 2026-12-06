@@ -1,121 +1,102 @@
-# InputLab v1.6.0 — a USB map that tells chipset from processor by the PCI path, one list on Home, and fixes from your reports
+# InputLab v1.7.0 — updates from inside the app, "During this run" for controllers, and a DualSense tried on hardware
 
-**No change to any score.** A run measured with 1.5.0 and one measured with 1.6.0 are scored the same way.
+**No change to any score.** A run measured with 1.6.0 and one measured with 1.7.0 are scored the same way.
 
-A tester sent the USB map of an AM4 board with an X570 chipset: InputLab showed all three USB controllers as
-"CPU · probably". One is the processor's; two are the chipset's. The X570's own controllers carry the same PCI id as
-the Ryzen 3000 / 5000 processor's, and InputLab had looked at that id only. 1.6.0 reads the PCI bridges above each
-controller first, so the chipset's controllers are shown as the chipset's, on AM4, AM5 and Intel boards.
+A tester asked: "is there a way to update without having to install a whole new zip file". From 1.7.0 on there
+is: the version number at the bottom right looks for a newer release, and **Update** downloads it, checks it and
+replaces the program files. InputLab asks once, at its first start, whether to look at each start; say no and it
+connects to nothing, as before. Versions up to 1.6.0 cannot update themselves, so this one is one more zip.
 
-The rest: Home opens one list of everything to fix and to look at, **Restore** on System › Power keeps what it could
-not put back, a mouse run that could not be saved asks to retry, errors that left no trace reach the log, and the AMD
-GPU test run (experimental) now keeps a Radeon busy the way GPU-Z's render test does.
+The rest: a controller run now shows what else was busy on the PC, System › Interrupts names the USB controller your
+gamepad hangs on, a DualSense over a USB cable was tried on hardware, and four fixes came out of an audit and of that
+test.
 
 ## Added
 
-- **Home: one list of what to fix and to look at.** A tester asked to click "6 to look at" and get one list. The
-  lines to fix and to look at sat in five boxes and the BIOS card. A click on the top of Home (the pills "to fix ›" and
-  "to look at ›") now opens all of them in one window: what to fix first, then what to look at, in Home's order, each
-  with its sentence and source. A line with › closes the window and opens what it opens on Home (System › Power,
-  System › Interrupts, Before you measure). Before a reading, or with nothing to fix or to look at, the top does not react to a click.
+- **Update from inside InputLab.** A tester asked for a way to update without downloading and unpacking a new zip.
+  The version number now stands at the bottom right of the window. A click on it asks GitHub for the latest release
+  and, when a newer one is out, offers **Update**: InputLab downloads that release's zip, checks it against the
+  SHA-256 GitHub holds for the file and every file in it against the zip's own `SHA256SUMS.txt`, closes, replaces its
+  program files and starts again as the new version. When a file cannot be replaced, the old files are put back and
+  the version you had starts again. Runs and settings are not in the program's folder and are not touched; a file you
+  put into that folder yourself stays too. At its first start InputLab asks once whether to look for a new version at
+  each start. After a yes, a window says so when a newer release is out, never while a test runs: then the version
+  number reads "Update to …" once the test has ended. A copy built from the sources, or one in a folder Windows does
+  not let it write to, says so and opens the release page instead. `IL_UPDATE_CHECK=off` switches off the question and
+  the look at the start. Versions up to 1.6.0 cannot update themselves: for them it is one more zip.
+- **Controller: "During this run" under the result.** The Mouse tab has shown since 1.3.0 what else was busy on the
+  PC during a run and what InputLab itself took; a controller run showed and saved nothing of it. A controller quick
+  test now reads the same: Windows' counters are opened during the countdown, read right before the pre-roll and
+  right after the stop, never inside the measured window. The Basic page shows it on a card under the
+  recommendation — one line in a small window, its lines where there is room, every sentence in the tooltip — and
+  the run is saved with it. A run saved before says that it was not recorded. Context only: no score reads it.
+- **System › Interrupts names the USB controller your gamepad hangs on.** Only the mouse's USB controller was marked;
+  a pad's read "USB controller" like any other, so a layout could move it without a word. Its chip now reads
+  "USB · your gamepad" (with the mouse on the same one: "USB · mouse + gamepad"), the layout editor adds the pad's
+  name, and the table names it under its USB controller. Only the names change: a suggested layout places every
+  device as before, and the measurement is still made with the mouse.
 
 ## Changed
 
-- **AMD GPU test run (experimental): the graphics card is now kept busy without a pause, as GPU-Z's render test keeps
-  it.** The run drew one tiny picture a millisecond off every screen. On a PC with a Radeon RX 7900 XT that changed
-  nothing: with the AMD GPU test run, as with Start Quick Test, 1,950 to 2,900 reports a second reached InputLab from a
-  mouse set to 4,000 and to 8,000 Hz, and Windows' dwm.exe took a whole processor core. With GPU-Z's render test
-  drawing beside the run, the same mouse delivered 4,000 and 8,000 a second and scored 9.8 to 10. That test draws
-  without a pause and shows what it draws. The AMD GPU test run now does that too, with nothing to see: the second copy
-  of InputLab draws small pictures without a pause and shows every sixteenth of them, without waiting for the monitor,
-  in a window that lies outside your screens but for one dark pixel in a corner. It takes about one processor core. It
-  starts before the countdown, as before, and now ends a second after the run instead of right at its end. Whether
-  this does for a Radeon what GPU-Z's test does is still to be shown on such a card. The report says how many pictures
-  a second were drawn and how many were shown. Start Quick Test measures as before, with the card left alone. For
-  telling apart what a Radeon needs: `IL_GPU_AWAKE=busy` draws without a pause off every screen and shows nothing,
-  `IL_GPU_AWAKE=paced` the tiny picture a millisecond as before, `IL_GPU_AWAKE=shown` shows the button on any PC,
-  `IL_GPU_AWAKE=off` hides it.
-- **The AMD GPU test run's button is on the Mouse page only where a Radeon graphics card draws the desktop.** It was
-  also there on a PC whose screen hangs on an AMD processor's own graphics. What an idle card does to mouse reports
-  was seen on Radeon cards only (RX 7900 XT, RX 7900 XTX, RX 9070 XT). Which adapter is a processor's own graphics is
-  told from its name, as on Home; Home now also knows "Radeon 8060S Graphics" and "Radeon R7 Graphics" as such.
-- **README: one table of the environment variables InputLab reads** (ten; they were named in three places or only in
-  the code).
+- **A DualSense over USB is now tried on hardware.** The PlayStation profile was built but never verified. On
+  2026-12-06 a DualSense on a USB cable was recognised, drawn with the PlayStation labels, every button and both
+  sticks showed where they belong, and a Stick Motion run measured 250 reports a second, 4.000 ms apart, without a
+  gap. The README says so, and what is still untested: its other four tests, Bluetooth, the DualShock 4.
+- **Leftovers removed.** A page for a tab without content (every tab has had its own page since 1.3.0), a
+  recommendation across several rates that no part of the app ever called, five analysis scripts of the benchmark that
+  test builds before 1.5 had, and the last comments that pointed to a planning file that is gone. Nothing you see or
+  measure changes.
+- **One copy of the steps both quick tests share.** The countdown, the wait of the pre-roll, the check that a capture
+  is as long as the run asked for and the colour rule of the headline were written twice, once for the mouse and
+  once for the controller, and had begun to differ. Both levels now run the same ones. The measured window itself was
+  shared before and is untouched.
+- **"No network code" no longer holds; the README says what holds now.** Until now InputLab made no connection of
+  its own. The update is the one exception: the question to GitHub which release is the latest (only after a yes to
+  the one question at the first start, or on a click on the version number) and the download on a click on
+  **Update**. The question carries the program's name and nothing about you, your PC or your runs. Say no and never
+  click the version number, and InputLab connects to nothing, as before. The release README ("Is it safe?", what it
+  writes, what it never does), the notices and the Support window say this now. The notices also no longer name the
+  test packets of the benchmark that test builds before 1.5 had.
 
 ## Fixed
 
-- **USB map: the USB controllers of an X570 chipset are no longer shown as the processor's.** On a tester's AM4 board
-  (Ryzen 7 5700X, X570) the map showed three controllers as "CPU · probably". One is the processor's; two are the
-  chipset's. The map told an AMD controller's place from its own PCI id, and the X570's controllers carry the id of
-  the Ryzen 3000 / 5000 processor's (1022:149C). The map now reads the PCI bridges above each controller first, from
-  the device tree and its location path: a chipset's bridge above it (the X570's switch, a Promontory port) makes it
-  the chipset's; a controller directly behind the processor's internal bridge is the processor's; an AMD controller
-  behind any other switch is the chipset's. My own AM5 board reads as before (three in the CPU, one in the
-  chipset). On Intel the chipset's and the processor's own controllers are told as before; an Intel controller behind
-  PCI bridges (a Thunderbolt controller on the board, on a card or in a dock) is now shown as an add-on controller,
-  no longer as the chipset's. For a separate controller (ASMedia, VIA, Renesas, Fresco Logic, Intel Thunderbolt) the
-  reason now also says, where the path tells it, whether it hangs on the chipset or on the processor's own PCIe
-  lanes. The reason of every controller names the bridge or the path it was told from; "probably" stays.
-- **USB map: a device whose port Windows does not name in its location text keeps its port number** from its location
-  path ("…#USB(3)#USB(4)" is port 4).
-- **System › Power: Restore said "Restored" although a part of the device was not put back.** **Don't allow** switches
-  a device and the hubs it sits on, and saves the original of each. When one of them was not connected at the moment
-  of the restore (a hub unplugged, the mouse on another port), **Restore** and **Restore all** put back the rest, said
-  "Restored" and deleted the whole saved original: the missing part kept "may not switch off", and nothing was left to
-  undo it. The step with administrator rights now says for each part whether Windows showed it and kept the state.
-  What was put back is taken off the saved original; what was not stays saved and is named in the message, and
-  **Restore** and **Restore all** stay on offer until it is back as well. When that step could not say what it did,
-  the whole original is kept, as before.
-- **System › Power: restoring two devices on one hub card by card could leave the hub switched.** With a mouse and a
-  keyboard on the same hub and **Don't allow** on both, the keyboard's saved original held the hub as the mouse's
-  change had left it. **Restore** on the mouse's card and then on the keyboard's wrote that state: the hub stayed
-  "may not switch off" although Windows was allowed to switch it off before InputLab's first change. Only
-  **Restore all** got this right. Each card's **Restore** now gives a shared hub the state it had before the first
-  change, in either order and also with originals saved by 1.5.0, and says so when another changed device sits on that
-  hub.
-- **System › Power: a second "Don't allow" on a device saved no original for what it switched.** Once an original for
-  a device was saved, a later **Don't allow** saved nothing more. After the device had moved behind another hub it
-  switched that hub too, and **Restore** did not put it back. A later change now adds the original of every part it
-  switches to the saved one; what was saved before is never replaced. A change that Windows did not make for a part
-  (it was unplugged in between) leaves no original for that part behind.
-- **System › Power: after renaming the PC every saved original was out of reach.** An original is marked as this PC's,
-  so that another PC's originals (Documents synced) are left alone. The mark came from the PC's name: after a rename
-  **Restore all** was gone and a card's **Restore** said the original belonged to another PC. The mark now comes from
-  the id Windows gives the installation, which a rename does not change; the file still carries neither that id nor
-  the name. Originals saved by 1.5.0 or earlier are taken over when System › Power is opened on the PC under the name
-  they were saved with. If you renamed the PC before this update, they are still in `power-restore.json` and are
-  found again once the PC has its old name. Another PC's originals are left alone, as before.
-- **Mouse: a run that could not be saved was dropped.** When the save folder was blocked (OneDrive, Controlled Folder
-  Access, a full disk), the Mouse page wrote "NOT saved to history" into the status line and the run was gone: not in
-  Compare, and its report could not be exported. The controller level has asked "Retry saving this run?" in that
-  case for a long time. The Mouse page now asks the same, as often as you choose Retry; saved on a retry, the run is
-  in the history and its report can be exported.
-- **Mouse: "The mouse delivered about 2,000 reports per second … The target may not match the mouse's polling-rate
-  setting" blamed the setting when it was right.** On a PC with a Radeon RX 7900 XT a mouse set to 8,000 Hz sent
-  that fast and Windows passed on a quarter of its reports; the text said to lower Target Hz. InputLab sees what
-  reaches it, not what the mouse sent. The text now says how many reports a second reached InputLab and names both
-  causes, and "What to do" says how to tell them apart: check the polling rate in the mouse's own software, and if it
-  is right, run the test from the USB timing tab, which shows whether the reports reached the USB controller.
-- **Errors that left no trace are in the log.** In 33 places an error went only to the debugger's window, which a
-  released build does not have: a controller quick test that failed, a setting that could not be loaded or saved, a
-  report that could not be exported, a saved run that could not be loaded or deleted, and readings of the PC that
-  failed (system context, device tree, USB map, device power states). They are now written to
-  `%LOCALAPPDATA%\InputLab\logs\inputlab.log`, so a report from a user can be looked into.
+- **No prompt is announced where Windows does not ask.** USB timing, the interrupt measurement, a fix or a layout,
+  Undo, and Restore all for a device said "Windows asks for administrator rights". Where InputLab has those rights
+  already — started as administrator, or on a PC whose User Account Control is switched off — Windows asks nothing,
+  and the sentence promised a prompt that never came. There InputLab now says that it has the rights.
+- **Controller: after a scan the top right names the controller again.** With one controller connected InputLab
+  selects it by itself. A click on **Scan** then wrote "Press a button or move a stick on the controller you want to
+  use…" over the controller's line at the top right, found that same controller, and left the yellow hint there
+  until another controller was picked. The line now shows the controller as soon as the scan has found it.
+- **Mouse: a run no longer waits without a limit for the readings beside it.** Before the countdown a mouse run reads
+  the PC's state for the report and opens the counters of "During this run". It waited for both as long as they
+  took, so one that hung kept the run from ever starting. The controller level gave its reading 5 seconds; the mouse
+  level now does the same: a reading that is not there by then is named in the log and the run starts without it.
+- **The steps with administrator rights refuse a path that leads through a link.** USB timing, the interrupt
+  recording and the step that writes an interrupt layout work in InputLab's own folders and checked a file's path by
+  its text. A link placed inside such a folder by another program kept the text and led the write elsewhere, with
+  administrator rights. Now the file, every folder on the way and InputLab's folder above them must be real folders
+  and files; a link is refused before anything starts. The folder of the saved interrupt settings now also belongs
+  to the administrators when another program had made it first. What this does not change: InputLab's own program
+  folder is as writable as the place you unpacked it to.
 
 ## Honest limits
 
-The USB map's new rule was built from the tester's screenshots and the known layout of the X570, and checked in tests
-on device trees written for an X570, a B450 / B550, an AM5 board and Intel boards, and on one real AM5 PC. It has not
-yet run on the tester's X570 board or on a real Intel PC before this release. Where a controller sits stays an
-estimate, and the map still says "probably". If your map shows a controller in the wrong place, please send a
-screenshot of System › USB map.
+The update was checked with the real 1.6.0 zip downloaded from GitHub and with a complete replacement of an
+unpacked folder, on one PC. A real update from one published version to the next has not happened yet: 1.7.0 is
+the first version that can update. If a step fails, the old files are put back and the version you had starts again,
+and the zip on the Releases page works as it always did. InputLab is unsigned, as before: the update trusts GitHub
+over HTTPS and the SHA-256 GitHub holds for the file, the same trust as a download by hand. The folder keeps its
+name after an update, so a folder called `InputLab-v1.6.0-win-x64` may hold a newer version; the version number
+at the bottom right is what counts.
 
-The AMD GPU test run is experimental. Whether it does for a Radeon what GPU-Z's render test does is still to be shown
-on such a card; while it runs it takes about one processor core. Start Quick Test measures as before, with the card
-left alone.
+"During this run" on the controller side was seen with one DualSense and is on the Basic page only. The DualSense
+was tried over a USB cable, in the live view and with Stick Motion; its other four tests, Bluetooth and the
+DualShock 4 are still unverified. System › Interrupts only names the gamepad's USB controller: a suggested layout and
+the measurement are still about the mouse.
 
-The fixes on System › Power are covered by automated tests on saved originals; a value that Windows or another program
-changed has no saved original and is not touched. Everything from 1.5.0 still applies — see the README (**Known
+The steps with administrator rights were run on one PC after the change, and the refusal of a path through a link is
+covered by automated tests with real links. Everything from 1.6.0 still applies — see the README (**Known
 limitations**, **Is it safe?**).
 
 ## System requirements
@@ -127,11 +108,12 @@ limitations**, **Is it safe?**).
 - USB timing, the interrupt measurement, the interrupt fix, writing a layout and changing or restoring a device's
   power-off permission need administrator rights (Windows asks each time); everything else runs without. Start
   InputLab normally, not as administrator.
+- Looking for a new version and updating need the internet, and only they do.
 
 ## Verify the download
 
 - The zip's **SHA-256** is on the release page. Check it in PowerShell:
-  `Get-FileHash .\InputLab-v1.6.0-win-x64.zip -Algorithm SHA256`
+  `Get-FileHash .\InputLab-v1.7.0-win-x64.zip -Algorithm SHA256`
 - Inside the zip, `SHA256SUMS.txt` lets you check every file — in git-bash or WSL: `sha256sum -c SHA256SUMS.txt`
 - `BUILDINFO.txt` names the source commit, the .NET SDK, the bundled .NET runtime and the pinned obfuscation-tool
   version.

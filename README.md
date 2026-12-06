@@ -6,7 +6,7 @@ Most testers print one number, the polling rate. That number usually looks fine 
 
 I build it alone, in my spare time. It started as a mouse tester, then came a controller tester, and since October 2026 both are one app. A lot of what is in it today exists because people ran it on their own PCs and told me what they saw, what confused them and where it was wrong.
 
-**Version 1.6.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
+**Version 1.7.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm).
 
@@ -22,6 +22,8 @@ It is free and it stays free. If it helps you, you can [support it](#support); n
 1. Get the latest `InputLab-vX.Y.Z-win-x64.zip` from [Releases](../../releases).
 2. Unzip it, keep the whole folder together, and run `InputLab.exe`. There is no installer.
 3. You need Windows 11 or Windows 10, 64-bit. Nothing else to install: it brings its own .NET 10.
+
+To update later you do not need a new zip: click the version number at the bottom right of the window, or say yes when InputLab asks at its first start whether to look for new versions. **Update** downloads the new release, checks it and replaces the program files; your runs and settings stay as they are. This works from 1.7.0 on: with 1.6.0 or older, download the zip one more time.
 
 Windows SmartScreen will probably say "Windows protected your PC" the first time. That is because the app is unsigned, not because something was found in it: click **More info**, then **Run anyway**. If Smart App Control is switched on, there is no "Run anyway"; see [Is it safe?](#is-it-safe).
 
@@ -71,7 +73,7 @@ Yes. InputLab is not a virus, not spyware and not a miner. It is a measurement t
 
 Here is what stands behind that:
 
-- **No telemetry, nothing to the internet.** InputLab sends nothing to the internet: no tracking, no account, no update check. Your runs are stored in `Documents\InputLab`, a small error log in `%LocalAppData%\InputLab\logs`. There is no network code. The **♥ Support** button does not change that: only your web browser opens the PayPal link, and only when you click **Open PayPal**.
+- **No telemetry, no tracking, no account.** InputLab sends nothing about you, your PC or your runs to anyone. Your runs are stored in `Documents\InputLab`, a small error log in `%LocalAppData%\InputLab\logs`. The one thing InputLab itself asks the internet is which release is the latest, and only if you want it: it asks once, at its first start, whether to look for a new version at each start, and it looks when you click the version number at the bottom right. That question goes to GitHub and carries the program's name, nothing else; GitHub sees your IP address, as with any download. A new version is downloaded only when you click **Update**. Say no and never click the version number, and InputLab connects to nothing. The **♥ Support** button does not change that: only your web browser opens the PayPal link, and only when you click **Open PayPal**.
 - **It changes nothing on your devices.** No settings, no firmware, no rumble. It installs no driver and no service. Measuring only listens. Games and other programs get your input as usual.
 - **It changes Windows only when you click.** There are exactly three settings it can write, each one saves the original first and has a button that puts it back. All of them are listed in [the next section](#what-inputlab-changes-on-your-pc).
 - **Administrator rights are the exception.** Windows itself asks, each time, and only for four things: the USB timing recording, the interrupt recording, writing or undoing an interrupt layout, and changing whether Windows may switch a device off. Those steps do one thing each and refuse anything that is not exactly what the app asked for. Everything else runs without them, so start InputLab normally, not as administrator.
@@ -85,7 +87,7 @@ And you can check all of it:
 - After unzipping, `sha256sum -c SHA256SUMS.txt` checks every single file (works in Git Bash or WSL).
 - `BUILDINFO.txt` in the folder names the source commit, the .NET SDK and the tools the build used.
 - Drop the zip on [VirusTotal](https://www.virustotal.com) and let 70+ scanners look at it.
-- Block it in your firewall: it never needs the internet.
+- Block it in your firewall: it never needs the internet. Only the look for a new version then finds nothing.
 
 ## What InputLab changes on your PC
 
@@ -105,9 +107,9 @@ While a test you started runs, three more things happen:
 - **Write and restart…** restarts Windows, after your confirmation and a 10-second countdown that **Cancel restart** stops.
 - Home's timer test asks Windows for a 1 ms timer for InputLab's own process for a moment and releases it.
 
-Files it writes: `Documents\InputLab` (your runs, settings, the port map, the saved originals above), `%LocalAppData%\InputLab` (the log, the last recording of USB timing and of the interrupt measurement), `%ProgramData%\InputLab\affinity-backups`, and an export wherever you choose to save it. To remove InputLab, use **Restore all** on System › Power and **Undo the change** on System › Interrupts where you changed something, then delete its folder and these three.
+Files it writes: `Documents\InputLab` (your runs, settings, the port map, the saved originals above), `%LocalAppData%\InputLab` (the log, the last recording of USB timing and of the interrupt measurement, a downloaded update until it is installed), `%ProgramData%\InputLab\affinity-backups`, and an export wherever you choose to save it. An update, when you click **Update**, replaces the program files in InputLab's own folder. To remove InputLab, use **Restore all** on System › Power and **Undo the change** on System › Interrupts where you changed something, then delete its folder and these three.
 
-What it never does: install a driver or a service, add an autostart entry or a scheduled task, change a boot setting, an interrupt priority or a device's MSI mode, touch the BIOS, open a game or an anti-cheat, change a setting or the firmware of your mouse or controller, or send anything to the internet.
+What it never does: install a driver or a service, add an autostart entry or a scheduled task, change a boot setting, an interrupt priority or a device's MSI mode, touch the BIOS, open a game or an anti-cheat, change a setting or the firmware of your mouse or controller, or send anything about you, your PC or your runs to the internet.
 
 On a laptop: the power settings above exist to save battery. Switching them off costs battery life and heat. A change made on battery is saved and restored for the battery values, one made on mains power for the mains values.
 
@@ -118,10 +120,11 @@ What I have on my own desk and test every release with:
 | Device | Connection | Tested |
 |---|---|---|
 | GameSir G7 HE (controller) | USB cable, Xbox-compatible (`IG_`) + XInput | Stick Motion many times at 1000 reports/s; the other four controller tests on earlier builds |
+| Sony DualSense (controller) | USB cable | Once, on 2026-12-06: every button and both sticks in the live view with the PlayStation labels, and Stick Motion at 250 reports/s |
 | My own 8000 Hz mice | USB cable and a 2.4 GHz receiver | Mouse Motion many times at 8000 reports/s, USB timing, the interrupt measurement and layouts, Wireless |
 | A Wooting 60HE+, a USB microphone, a Bluetooth adapter, a lighting controller | USB | USB map and Power view only |
 
-All of that on one Windows 11 PC with an AMD processor and an NVIDIA card. So my own verification is still one controller and a handful of mice.
+All of that on one Windows 11 PC with an AMD processor and an NVIDIA card. So my own verification is still two controllers, one of them tried once, and a handful of mice.
 
 What changed since the first release is everybody else. People have run InputLab on mice from Logitech, Razer, Endgame Gear, G-Wolves and others, between 1,000 and 8,000 Hz, on Ryzen X3D and Intel hybrid CPUs, and sent me reports, screenshots and recordings. Those runs found real bugs (Memory Integrity shown as on when it was not, a score that was too hard on fast mice, a layout suggestion that stacked everything on one core, a Steam Controller measured through Steam's virtual pad) and each of them is fixed or handled now. That is experience, and I am grateful for it. It is not the same as me having tested your device.
 
@@ -129,7 +132,7 @@ What changed since the first release is everybody else. People have run InputLab
 
 Controllers
 
-- The PlayStation (DualSense / DualShock 4), Nintendo (Switch Pro) and generic D-input profiles are built but not yet verified on hardware. The same goes for **Assign buttons…** with a real pad that has extra buttons.
+- A DualSense over a USB cable is verified for the live view and Stick Motion (it reports 250 times a second by itself). Its other four tests, the DualShock 4, the Nintendo (Switch Pro) and the generic D-input profiles are built but not yet verified on hardware. The same goes for **Assign buttons…** with a real pad that has extra buttons.
 - Bluetooth controllers, controller receivers and the Xbox Wireless Adapter are not yet tested by me.
 - Xbox Elite back paddles are read through Windows.Gaming.Input for the live view only, not yet verified on a real Elite controller. Windows.Gaming.Input delivers only while the tester's window is in front, and it is never part of a measurement. The Share button of Xbox Series controllers is not available yet.
 - A controller that reaches Windows only through Steam Input or a similar tool cannot be measured yet. Measuring the XInput side of such a virtual pad is on my list.
@@ -180,6 +183,7 @@ General
   - **Trigger Sweep** (15 s): pull the triggers slowly. Range, resolution, start deadzone.
   - **Stick Range** (20 s): circle each stick along its edge. Circularity, outer range, centre repeatability.
   - Manual capture: start and stop yourself, statistics without a score.
+- Basic: the result of the last quick test, and under it **During this run**: what else was busy on your PC at the same time, as on the Mouse tab. Context, never a cause and never part of the score.
 - Advanced / Lab: the full breakdown with explanations and graphs.
 - Measurement regimes: mark a run as Host Baseline, Desktop Load or Gaming Load Stress. Runs under different loads are never ranked against each other.
 
@@ -196,7 +200,7 @@ General
 ## How this was built
 
 - InputLab is my design: what it measures, how it scores, and the rule that it never shows a number it cannot stand behind. I write the code together with Claude Code, Anthropic's coding assistant. The decisions and the testing are mine, much of the code is AI-written, and I think you should know that.
-- The code that changes Windows or runs with administrator rights is the part that gets reviewed hardest. Every write saves the original first. Nothing in the app talks to the internet.
+- The code that changes Windows or runs with administrator rights is the part that gets reviewed hardest. Every write saves the original first. The only part that talks to the internet is the update, and only as [Is it safe?](#is-it-safe) says.
 - It is closed-source, by choice. The public repository holds the download, this README, the license and the release notes. What you can check yourself is in [Is it safe?](#is-it-safe) and in the list of [what it changes](#what-inputlab-changes-on-your-pc).
 - The USB checks follow a written catalogue of rules, each with its source. Where there is no published evidence for a common piece of advice, the app says so instead of repeating it.
 
