@@ -3,9 +3,13 @@
 **No change to any score.** A run measured with 1.6.0 and one measured with 1.7.0 are scored the same way.
 
 A tester asked: "is there a way to update without having to install a whole new zip file". From 1.7.0 on there
-is: the version number at the bottom right looks for a newer release, and **Update** downloads it, checks it and
-replaces the program files. InputLab asks once, at its first start, whether to look at each start; say no and it
-connects to nothing, as before. Versions up to 1.6.0 cannot update themselves, so this one is one more zip.
+is: at each start InputLab looks whether a newer release is out, and when there is one a window says so. **Update**
+downloads it, checks it and replaces the program files; **Later** leaves everything as it is until the next start.
+Versions up to 1.6.0 cannot update themselves, so this one is one more zip.
+
+That look is the one connection InputLab makes itself: a question to GitHub that carries the program's name and
+nothing about you, your PC or your runs. Until now InputLab made none at all, and the README said so; it now says
+what holds.
 
 The rest: a controller run now shows what else was busy on the PC, System › Interrupts names the USB controller your
 gamepad hangs on, a DualSense over a USB cable was tried on hardware, and four fixes came out of an audit and of that
@@ -14,16 +18,16 @@ test.
 ## Added
 
 - **Update from inside InputLab.** A tester asked for a way to update without downloading and unpacking a new zip.
-  The version number now stands at the bottom right of the window. A click on it asks GitHub for the latest release
-  and, when a newer one is out, offers **Update**: InputLab downloads that release's zip, checks it against the
-  SHA-256 GitHub holds for the file and every file in it against the zip's own `SHA256SUMS.txt`, closes, replaces its
-  program files and starts again as the new version. When a file cannot be replaced, the old files are put back and
-  the version you had starts again. Runs and settings are not in the program's folder and are not touched; a file you
-  put into that folder yourself stays too. At its first start InputLab asks once whether to look for a new version at
-  each start. After a yes, a window says so when a newer release is out, never while a test runs: then the version
+  At each start InputLab now asks GitHub for the latest release. When a newer one is out, a window says so, with
+  **Update** and **Later**; otherwise nothing appears. The version number stands at the bottom right of the window,
+  and a click on it looks at once. **Update** downloads that release's zip, checks it against the SHA-256 GitHub
+  holds for the file and every file in it against the zip's own `SHA256SUMS.txt`, closes InputLab, replaces its
+  program files and starts it again as the new version. When a file cannot be replaced, the old files are put back
+  and the version you had starts again. Runs and settings are not in the program's folder and are not touched; a
+  file you put into that folder yourself stays too. The window never opens while a test runs: then the version
   number reads "Update to …" once the test has ended. A copy built from the sources, or one in a folder Windows does
-  not let it write to, says so and opens the release page instead. `IL_UPDATE_CHECK=off` switches off the question and
-  the look at the start. Versions up to 1.6.0 cannot update themselves: for them it is one more zip.
+  not let it write to, says so and opens the release page instead. `IL_UPDATE_CHECK=off` switches off the look at
+  the start. Versions up to 1.6.0 cannot update themselves: for them it is one more zip.
 - **Controller: "During this run" under the result.** The Mouse tab has shown since 1.3.0 what else was busy on the
   PC during a run and what InputLab itself took; a controller run showed and saved nothing of it. A controller quick
   test now reads the same: Windows' counters are opened during the countdown, read right before the pre-roll and
@@ -51,12 +55,12 @@ test.
   once for the controller, and had begun to differ. Both levels now run the same ones. The measured window itself was
   shared before and is untouched.
 - **"No network code" no longer holds; the README says what holds now.** Until now InputLab made no connection of
-  its own. The update is the one exception: the question to GitHub which release is the latest (only after a yes to
-  the one question at the first start, or on a click on the version number) and the download on a click on
-  **Update**. The question carries the program's name and nothing about you, your PC or your runs. Say no and never
-  click the version number, and InputLab connects to nothing, as before. The release README ("Is it safe?", what it
-  writes, what it never does), the notices and the Support window say this now. The notices also no longer name the
-  test packets of the benchmark that test builds before 1.5 had.
+  its own. The update is the one exception: the question to GitHub which release is the latest (once at each start,
+  and on a click on the version number) and the download on a click on **Update**. The question carries the
+  program's name and nothing about you, your PC or your runs; InputLab makes no other connection, and with the
+  internet blocked it works as before. The release README ("Is it safe?", what it writes, what it never does), the
+  notices and the Support window say this now. The notices also no longer name the test packets of the benchmark
+  that test builds before 1.5 had.
 
 ## Fixed
 
@@ -88,7 +92,8 @@ the first version that can update. If a step fails, the old files are put back a
 and the zip on the Releases page works as it always did. InputLab is unsigned, as before: the update trusts GitHub
 over HTTPS and the SHA-256 GitHub holds for the file, the same trust as a download by hand. The folder keeps its
 name after an update, so a folder called `InputLab-v1.6.0-win-x64` may hold a newer version; the version number
-at the bottom right is what counts.
+at the bottom right is what counts. With the internet blocked for InputLab the look finds nothing, and everything
+else works as before.
 
 "During this run" on the controller side was seen with one DualSense and is on the Basic page only. The DualSense
 was tried over a USB cable, in the live view and with Stick Motion; its other four tests, Bluetooth and the
