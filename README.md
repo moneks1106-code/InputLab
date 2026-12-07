@@ -6,7 +6,7 @@ Most testers print one number, the polling rate. That number usually looks fine 
 
 I build it alone, in my spare time. It started as a mouse tester, then came a controller tester, and since October 2026 both are one app. A lot of what is in it today exists because people ran it on their own PCs and told me what they saw, what confused them and where it was wrong.
 
-**Version 1.7.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
+**Version 1.8.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm).
 
@@ -38,6 +38,8 @@ Five tabs across the top:
 - **Wireless** is for a receiver that stutters: its path into the PC, the Wi-Fi around you, Bluetooth, and what the dropout pattern of your last run fits.
 
 Every run is saved on your PC. **Compare** ranks your runs only against runs that are comparable (same device, same test, same setup), so you can try a port, a rate or a setting and see whether it changed anything on your PC.
+
+InputLab speaks English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Русский, 日本語, 한국어 and 简体中文. It starts in your Windows language when it has that one; the language button at the bottom right of the window, or the one on Home, picks another. The translations are machine translations: if a sentence reads wrong in your language, tell me on the [InputLab Discord](https://discord.gg/3kEktvD4zm). The log, exported files, the .md report and Home's **Copy summary** stay English, so a result you send me reads the same in every language.
 
 The full list of what each tab can do is further down, under [Every tab in detail](#every-tab-in-detail).
 
@@ -156,6 +158,7 @@ General
 - Latency is host-side only: lower bounds from the measured intervals and differences between two Windows input paths. Absolute button-to-PC latency needs a hardware rig, which is not part of this.
 - The thresholds for stick, trigger and button quality are provisional.
 - Moving the window between screens with different scaling makes Windows stretch it (blurry) until the next start.
+- The ten translations are machine translations that no native speaker has read yet. A few texts are still English in them: rare error messages of USB timing and of System › Interrupts, some notes under a controller result, some labels inside the charts, month names in dates, numbers above a thousand (written 2,000), and the comparison line and tooltips on **Compare**. In Korean a long line can break inside a word, and in the smallest window a few translated texts are cut off.
 - Not tried by me: Windows 10, Windows on Arm, two controllers at once, 8 kHz controllers, Windows in languages other than my own.
 - It is unsigned (see [Is it safe?](#is-it-safe)). A few overlays and security tools that inject code into other programs can make it close right after starting. If that happens, please tell me which software it was.
 
