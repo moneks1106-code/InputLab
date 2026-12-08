@@ -6,7 +6,7 @@ Most testers print one number, the polling rate. That number usually looks fine 
 
 I build it alone, in my spare time. It started as a mouse tester, then came a controller tester, and since October 2026 both are one app. A lot of what is in it today exists because people ran it on their own PCs and told me what they saw, what confused them and where it was wrong.
 
-**Version 1.8.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
+**Version 1.8.1.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm).
 

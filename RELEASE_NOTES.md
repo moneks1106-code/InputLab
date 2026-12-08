@@ -1,59 +1,52 @@
-# InputLab v1.8.0 — now in ten more languages: German, Spanish, French, Italian, Polish, Portuguese (Brazil), Russian, Japanese, Korean and Chinese (Simplified)
+# InputLab v1.8.1 — fixes for the updater, saved runs, reports and comparisons
 
-**No change to any score.** A run measured with 1.7.0 and one measured with 1.8.0 are scored the same way, in every
-language.
+**No change to any score.** A run measured with 1.8.0 and one measured with 1.8.1 are scored the same way.
 
-Many of you asked for InputLab in your own language. From 1.8.0 on it comes in eleven: English, Deutsch, Español,
-Français, Italiano, Polski, Português (Brasil), Русский, 日本語, 한국어 and 简体中文. It starts in Windows' display
-language when it has that one, otherwise in English, so after the update it may greet you in your own language. The
-language button at the bottom right of the window, left of the version number, or the one on Home's top row picks
-another, English included.
+Three reviews of 1.8.0 found places where the updater could lose files, and places where a screen, a report or a
+comparison said more than the measurement holds. This release fixes them. The window title now names the version,
+so a screenshot says which one you run.
 
-The translations are machine translations. If a sentence reads wrong or strange in your language, tell me on the
-InputLab Discord or in an issue here (a screenshot is enough), and it gets fixed in the next version. What you send
-me stays readable for me: the log, exported files, the .md report and Home's **Copy summary** stay English in every
-language.
+With 1.7.0 or 1.8.0 you need no zip for this one: InputLab offers the update at its next start, or at once on a click
+on the version number at the bottom right. With 1.6.0 or older, download the zip one more time.
 
-With 1.7.0 you need no zip for this one: InputLab offers the update at its next start, or at once on a click on the
-version number at the bottom right. With 1.6.0 or older, download the zip one more time.
+## Fixed
 
-## Added
-
-- **InputLab in ten more languages.** Testers asked for InputLab in their own language. The interface now comes in
-  English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Русский, 日本語, 한국어 and 简体中文.
-  The default is "Same as Windows": Windows' display language where InputLab has it, otherwise English. The
-  language button at the bottom right of every level, left of the version number, and the one on Home's top row
-  ("Language: English") pick another; a pick applies after a restart, which InputLab offers, and nothing is picked
-  while anything measures. The translations are machine translations, made with a glossary per language and a
-  check of what the important sentences mean; no native speaker has read them yet, and corrections are welcome.
-  The names of the tests (Mouse Motion, Stick Motion, …) stay English, and so do the log, exported files, the .md
-  report and Home's **Copy summary**, so a result sent for help reads the same in every language. What InputLab
-  saves is saved as before: a run measured in one language opens in every other with the same numbers. Chinese,
-  Japanese and Korean draw with Windows' own font for their script (Microsoft YaHei UI, Yu Gothic UI, Malgun
-  Gothic). `IL_LANGUAGE` sets the language for every start while it is set, without saving it.
-
-## Changed
-
-- **Buttons and labels make room for longer words.** A button or label of fixed width grows where a translation
-  needs it, and lines that put an English word into a sentence became whole sentences, one per case. Apart from the
-  two language buttons, InputLab in English looks and reads as in 1.7.0.
+- **The updater empties only its own folder.** With `IL_LOG_ROOT` set, the update folder sits beside the log folder,
+  where a folder named `update` may be someone else's: InputLab now empties it only when its marker file is in it (or
+  it is the usual place under `%LOCALAPPDATA%\InputLab`), and refuses to download into a foreign one. The clean-up
+  after a start stops once a download begins (1.8.0 could delete a download started in its first seconds).
+- **Each update attempt keeps its own backup.** The old files go to `update-backup-<date>-<time>` in the program
+  folder; a backup an earlier attempt left, which may hold the only copy of files it could not put back, is never
+  deleted.
+- **A language that could not be saved** is said so, and no restart is offered (1.8.0 restarted into the old
+  language).
+- **The report's interrupt lines belong to their own run.** They come from the measurement saved with the run's id;
+  1.8.0 took the nearest one in time, which could be another run's. A run measured before 1.8.1 leaves them out.
+- **Saved runs show what they hold.** A saved controller graph counts its reports per second from the whole run
+  (1.8.0 drew a steady 1,000 reports/s as 538 or 1,469) and draws no 0 % trigger lines for a pad without analog
+  triggers. A saved mouse run's plot draws no process marks: they are in the "During run" card, because the plot's
+  time axis is the valid intervals added up. A Legacy run's four tiles stay grey, and the mouse CSV keeps the reasons
+  an invalid run was saved with.
+- **Home** checks the mouse's USB port against its Target Hz, as the USB map does. It says that memory runs faster
+  than its rating, or above its type's standard, without calling it XMP/EXPO: a setting by hand gives the same speed,
+  and DDR5-6400 is a standard speed. **Copy summary** works only after Home has read the PC.
+- **Comparisons judge like with like.** Wireless sets the dropout gaps of runs of different lengths side by side per
+  10 s. USB timing's check takes no run saved as invalid as its baseline. Compare keeps runs with USB timing and runs
+  with the interrupt trace apart, and re-reads the controller recommendation when another controller is picked.
+- **The import** takes the newest runs by when they were measured, not by when their files were last written.
 
 ## Honest limits
 
-The translations were made by machine, with a glossary per language and a check of what the important sentences
-mean. No native speaker has read them yet: some wording will be stiff, and a term may differ from the one you are
-used to. A few texts are still English in a translated interface: rare error messages of USB timing and of System ›
-Interrupts, some notes under a controller result, some labels inside the charts, month names in dates ("6 Dec"),
-numbers above a thousand (written 2,000, as in English), and the comparison line and tooltips on **Compare**. In
-Korean a long line can break inside a word, and in the smallest window a few translated texts are cut off.
+- A controller run saved before 1.8.1 that kept only part of its reports shows no **Reports per second** graph: it
+  does not hold what the graph needs. Every other graph of it is as before.
+- A report of a run measured before 1.8.1 shows no interrupt figures, because no saved measurement can be tied to that
+  run for sure.
+- The five new texts of this release are machine translations, like the rest.
+- The update replaces the program files only in a folder that still holds `InputLab.exe` under that name; a renamed
+  program is not updated (no message yet). Use the zip then.
+- Before the release, 1.8.1 replaced an unpacked copy of the real 1.8.0 zip and started as 1.8.1.
 
-This is the first update from one published version to the next. Before the release, the new version replaced an
-unpacked copy of the real 1.7.0 zip and started as 1.8.0. If a step fails on your PC, the old files are put back and
-the version you had starts again, and the zip on the Releases page works as it always did. The folder keeps its
-name, so a folder called `InputLab-v1.7.0-win-x64` holds 1.8.0 after the update: the version number at the bottom
-right is what counts.
-
-Everything from 1.7.0 still applies — see the README (**Known limitations**, **Is it safe?**).
+Everything from 1.8.0 still applies — see the README (**Known limitations**, **Is it safe?**).
 
 ## System requirements
 
@@ -69,7 +62,7 @@ Everything from 1.7.0 still applies — see the README (**Known limitations**, *
 ## Verify the download
 
 - The zip's **SHA-256** is on the release page. Check it in PowerShell:
-  `Get-FileHash .\InputLab-v1.8.0-win-x64.zip -Algorithm SHA256`
+  `Get-FileHash .\InputLab-v1.8.1-win-x64.zip -Algorithm SHA256`
 - Inside the zip, `SHA256SUMS.txt` lets you check every file — in git-bash or WSL: `sha256sum -c SHA256SUMS.txt`
 - `BUILDINFO.txt` names the source commit, the .NET SDK, the bundled .NET runtime and the pinned obfuscation-tool
   version.
