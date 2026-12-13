@@ -6,7 +6,7 @@ Most testers print one number, the polling rate. That number usually looks fine 
 
 I build it alone, in my spare time. It started as a mouse tester, then came a controller tester, and since October 2026 both are one app. A lot of what is in it today exists because people ran it on their own PCs and told me what they saw, what confused them and where it was wrong.
 
-**Version 1.8.1.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
+**Version 2.0.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm).
 
@@ -17,29 +17,32 @@ It is free and it stays free. If it helps you, you can [support it](#support); n
   <a href="https://youtu.be/yhFDQ3e_1oI"><img src="https://img.shields.io/badge/Watch_the_full_guide-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="36" alt="Watch the full guide on YouTube"></a>
 </p>
 
+*Note: The video guide shows the 1.x window layout; the measurements, scores and workflow are the same in 2.0.*
+
 ## Download and run
 
 1. Get the latest `InputLab-vX.Y.Z-win-x64.zip` from [Releases](../../releases).
-2. Unzip it, keep the whole folder together, and run `InputLab.exe`. There is no installer.
+2. Unzip it, keep the whole folder together (`InputLab.exe` sits right at the top and the bundled runtime files stay neatly inside `runtime\`), and run `InputLab.exe`. There is no installer.
 3. You need Windows 11 or Windows 10, 64-bit. Nothing else to install: it brings its own .NET 10.
 
-To update later you do not need a new zip: at each start InputLab looks whether a newer version is out and says so in a small window; a click on the version number at the bottom right looks at once. **Update** downloads the new release, checks it and replaces the program files; **Later** leaves everything as it is until the next start. Your runs and settings stay as they are. This works from 1.7.0 on: with 1.6.0 or older, download the zip one more time.
+To update later you do not need a new zip: at each start InputLab looks whether a newer version is out and says so in a small window; a click on the version number at the bottom left looks at once. **Update** downloads the new release, checks it and replaces the program files (including cleaning up older 1.8.1 root files into `runtime\`); **Later** leaves everything as it is until the next start. Your runs and settings stay as they are. This works from 1.7.0 on: with 1.6.0 or older, download the zip one more time.
 
 Windows SmartScreen will probably say "Windows protected your PC" the first time. That is because the app is unsigned, not because something was found in it: click **More info**, then **Run anyway**. If Smart App Control is switched on, there is no "Run anyway"; see [Is it safe?](#is-it-safe).
 
 ## What you get
 
-Five tabs across the top:
+A telemetry cockpit with a navigation rail on the left (crisp native vector scaling across 1080p, 1440p, 4K, ultrawide and mixed-DPI monitors, plus calm hover info boxes that explain technical terms after the mouse rests still for 2 seconds):
 
 - **Home** is the page it opens on: your PC at a glance. Hardware, the Windows settings that matter for games and low latency, your drivers, and a small view of your USB devices, your cores and your last runs. Every rating says where it comes from (Microsoft, Windows, a measurement, or my own pick). Home only reads.
-- **Mouse** has a live view and the quick tests. **Mouse Motion** gives you the delivery score from 1 to 10, with the reasons under it. Optional extras record more: **USB timing** shows whether a late report was already late at the USB controller or got held up inside Windows.
-- **Controller** shows every button, both sticks and triggers live, and has five guided tests for delivery, stick drift, range and circularity, triggers and buttons.
-- **System** has three views. The **USB map** draws every controller, hub, socket and device. **Interrupts** shows which CPU core handles which device, measures whether your mouse's USB work has to wait behind another driver, and lets you move devices to other cores, with an undo. **Power** lists the power-saving settings people blame for input problems, says what is actually known about each, and can switch them with one click and put them back.
+- **Pad (Controller)** shows an interactive Xbox / PlayStation controller visualizer lighting every button, both sticks and triggers live, dual stick circularity radars, and five 10-second guided tests for delivery, stick drift, range and circularity, triggers and buttons.
+- **Mouse** runs the 10-second **Mouse Motion** delivery score (1 to 10) behind an exclusive fullscreen measurement shield, with dual polling-rate and stability gauges, interval band graph, 0–10 score breakdown bars, an interactive illuminated M1–M5 **Buttons** switch & bounce tester, **Timeline**, **Compare**, and optional 3-lane **USB timing** showing whether a late report was already late at the USB controller or got held up inside Windows.
+- **System** has three views. The **USB map** draws an interactive Bezier topology of every controller, hub, socket and device. **Interrupts** shows which CPU core handles which device, measures whether your mouse's USB work has to wait behind another driver, and lets you drag devices to other cores, with an undo. **Power** lists the power-saving settings people blame for input problems, says what is actually known about each, and can switch them with one click and put them back.
 - **Wireless** is for a receiver that stutters: its path into the PC, the Wi-Fi around you, Bluetooth, and what the dropout pattern of your last run fits.
+- **Themes, Language & Support** each have their own dedicated tab on the left rail: **14 instant themes** starting in **Windows 11 Dark** by default (8 dark cockpit themes, Windows 11 Dark & Light, plus classic Windows 95, XP, Vista and Windows 7 themes), **11 languages**, and the voluntary support link.
 
 Every run is saved on your PC. **Compare** ranks your runs only against runs that are comparable (same device, same test, same setup), so you can try a port, a rate or a setting and see whether it changed anything on your PC.
 
-InputLab speaks English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Русский, 日本語, 한국어 and 简体中文. It starts in your Windows language when it has that one; the language button at the bottom right of the window, or the one on Home, picks another. The translations are machine translations: if a sentence reads wrong in your language, tell me on the [InputLab Discord](https://discord.gg/3kEktvD4zm). The log, exported files, the .md report and Home's **Copy summary** stay English, so a result you send me reads the same in every language.
+InputLab speaks English, Deutsch, Español, Français, Italiano, Polski, Português (Brasil), Русский, 日本語, 한국어 and 简体中文. It starts in your Windows language when it has that one; the **Language** tab in the left rail picks another. The translations are machine translations: if a sentence reads wrong in your language, tell me on the [InputLab Discord](https://discord.gg/3kEktvD4zm). The log, exported files, the .md report and Home's **Copy summary** stay English, so a result you send me reads the same in every language.
 
 The full list of what each tab can do is further down, under [Every tab in detail](#every-tab-in-detail).
 
@@ -48,12 +51,12 @@ The full list of what each tab can do is further down, under [Every tab in detai
 These are the things that went wrong most often in the runs people sent me:
 
 - Close games and their anti-cheat, launchers and browsers first. A loaded kernel anti-cheat also makes Windows refuse the USB timing and interrupt recordings.
-- Pick the device. **Scan (move it)** on the Mouse tab, **Scan (press a button)** on the Controller tab. A test never measures "All mice" at once; if you did not pick one, it asks.
+- Pick the device or just move it. You can press **Scan** (which stops waiting automatically after 3.5 seconds if nothing moves), or click **Start 10s Test** directly and InputLab will automatically detect the moving mouse or active controller. A test never measures "All mice" at once.
 - Move the mouse fast enough. At 8,000 Hz and a low DPI a slowly moving mouse has nothing to send in many of its slots, and that looks like gaps. 3200 DPI is a good choice for the test. If you were too slow, the result says **Limited: moved too slowly** and how fast to move.
-- Keep InputLab in front and leave the PC alone until the test is over.
+- Let the **10-second exclusive fullscreen measurement screen** stay in front until the countdown finishes. It hides the taskbar and window close button and keeps the pointer inside the active monitor so circling your mouse cannot trigger window chrome or second-monitor spikes; press **Esc** at any time to cancel.
 - Steam Input, DS4Windows and similar tools create a virtual controller. InputLab marks those "not measurable" and does not test them, because the numbers would describe the tool, not your pad.
 
-The yellow **Before you measure** button in the app has the longer version, including the BIOS settings I recommend from my own PC builds. Those are my experience, not something InputLab measured, and the notes say so.
+The **Before you measure** guide on the **Themes** tab has the longer version, including the BIOS settings I recommend from my own PC builds. Those are my experience, not something InputLab measured, and the notes say so.
 
 ## Reading your result
 
@@ -75,7 +78,7 @@ Yes. InputLab is not a virus, not spyware and not a miner. It is a measurement t
 
 Here is what stands behind that:
 
-- **No telemetry, no tracking, no account.** InputLab sends nothing about you, your PC or your runs to anyone. Your runs are stored in `Documents\InputLab`, a small error log in `%LocalAppData%\InputLab\logs`. The one thing InputLab itself asks the internet is which release is the latest: once at each start, and when you click the version number at the bottom right. That question goes to GitHub and carries the program's name, nothing else; GitHub sees your IP address, as with any download. A new version is downloaded only when you click **Update**. InputLab makes no other connection. The **♥ Support** button does not change that: only your web browser opens the PayPal link, and only when you click **Open PayPal**.
+- **No telemetry, no tracking, no account.** InputLab sends nothing about you, your PC or your runs to anyone. Your runs are stored in `Documents\InputLab`, a small error log in `%LocalAppData%\InputLab\logs`. The one thing InputLab itself asks the internet is which release is the latest: once at each start, and when you click the version number at the bottom left. That question goes to GitHub and carries the program's name, nothing else; GitHub sees your IP address, as with any download. A new version is downloaded only when you click **Update**. InputLab makes no other connection. The **♥ Support** tab does not change that: only your web browser opens the PayPal link, and only when you click **Open PayPal**.
 - **It changes nothing on your devices.** No settings, no firmware, no rumble. It installs no driver and no service. Measuring only listens. Games and other programs get your input as usual.
 - **It changes Windows only when you click.** There are exactly three settings it can write, each one saves the original first and has a button that puts it back. All of them are listed in [the next section](#what-inputlab-changes-on-your-pc).
 - **Administrator rights are the exception.** Windows itself asks, each time, and only for four things: the USB timing recording, the interrupt recording, writing or undoing an interrupt layout, and changing whether Windows may switch a device off. Those steps do one thing each and refuse anything that is not exactly what the app asked for. Everything else runs without them, so start InputLab normally, not as administrator.
@@ -157,7 +160,6 @@ General
 
 - Latency is host-side only: lower bounds from the measured intervals and differences between two Windows input paths. Absolute button-to-PC latency needs a hardware rig, which is not part of this.
 - The thresholds for stick, trigger and button quality are provisional.
-- Moving the window between screens with different scaling makes Windows stretch it (blurry) until the next start.
 - The ten translations are machine translations that no native speaker has read yet. A few texts are still English in them: rare error messages of USB timing and of System › Interrupts, some notes under a controller result, some labels inside the charts, month names in dates, numbers above a thousand (written 2,000), and the comparison line and tooltips on **Compare**. In Korean a long line can break inside a word, and in the smallest window a few translated texts are cut off.
 - Not tried by me: Windows 10, Windows on Arm, two controllers at once, 8 kHz controllers, Windows in languages other than my own.
 - It is unsigned (see [Is it safe?](#is-it-safe)). A few overlays and security tools that inject code into other programs can make it close right after starting. If that happens, please tell me which software it was.
@@ -168,26 +170,27 @@ General
 
 **Mouse.**
 
-- Live view: reports per second, the intervals of the last two seconds, the motion trail.
-- Quick tests: **Mouse Motion** (10 / 20 / 30 s, the delivery score), **Mouse Idle** and **Mouse Click Burst** (statistics, no score).
-- Result: the rate, the gaps by kind (late, slow movement, other) and where they sit in the run, plus **During this run**: what else was busy on your PC at the same time. That part is context, never a cause and never part of the score.
-- Timeline: every interval of the run; **Show longest gap** jumps to the worst one.
-- **USB timing**: on its tab the start button records Windows' USB stack next to the test. One clock, three lanes: reports at the USB controller, how long Windows took to hand each one over, reports at InputLab. Each late report is marked with where it started. **Export CSV…** saves the report-by-report times.
+- Quick test: 10-second **Mouse Motion** behind the exclusive fullscreen measurement shield (the delivery score, jumping straight to **Result** when done).
+- **Result**: dual polling-rate and stability gauges (pre-updating to your selected Target Hz), the scrollable/zoomable interval band graph (solid target line, slot line, `p1–p99` band, median line and burst dots), the 0–10 score breakdown bars beside it, and **During this run**: what else was busy on your PC at the same time. That part is context, never a cause and never part of the score.
+- **Buttons**: interactive illuminated M1–M5 switch and scroll-wheel visualizer with click rate and `< 15 ms` double-click bounce/chatter counter.
+- **Timeline**: every interval of the run; **Show longest gap** jumps to the worst one.
+- **Compare**: ranks comparable runs on the same device, test and setup.
+- **USB timing**: on its tab the start button records Windows' USB stack next to the 10-second test. One clock, three lanes: reports at the USB controller, how long Windows took to hand each one over, reports at InputLab. Each late report is marked with where it started. **Export CSV…** saves the report-by-report times.
 
-**Controller.**
+**Controller (`Pad`).**
 
-- Live view with button labels Auto / Xbox / PlayStation / Nintendo / Generic.
+- **Live**: interactive illuminated Xbox / PlayStation controller graphic with button labels Auto / Xbox / PlayStation / Nintendo / Generic and dual live stick circularity radars.
 - **Separate LT/RT**: Xbox-style pads report both triggers on one shared axis in Windows' generic input path; one click turns on XInput so both show separately.
 - **Assign buttons…**: map a generic pad's extra buttons to L4, R4, L5, R5, Share, Guide, Touchpad or Mute.
-- Quick tests, each with a countdown and instructions:
-  - **Stick Motion** (10 / 20 / 30 s): rotate both sticks. Gives the delivery score.
-  - **Idle Drift** (10 / 30 / 60 s): put the controller down. Stick noise, centre offset, drift, ghost presses.
+- Quick tests (10 s each behind the fullscreen measurement shield, jumping straight to **Result** when done):
+  - **Stick Motion** (10 s): rotate both sticks. Gives the delivery score.
+  - **Idle Drift** (10 s): put the controller down. Stick noise, centre offset, drift, ghost presses.
   - **Button Burst** (10 s): tap A as fast as you can. Press durations and chatter.
-  - **Trigger Sweep** (15 s): pull the triggers slowly. Range, resolution, start deadzone.
-  - **Stick Range** (20 s): circle each stick along its edge. Circularity, outer range, centre repeatability.
+  - **Trigger Sweep** (10 s): pull the triggers slowly. Range, resolution, start deadzone.
+  - **Stick Range** (10 s): circle each stick along its edge. Circularity, outer range, centre repeatability.
   - Manual capture: start and stop yourself, statistics without a score.
-- Basic: the result of the last quick test, and under it **During this run**: what else was busy on your PC at the same time, as on the Mouse tab. Context, never a cause and never part of the score.
-- Advanced / Lab: the full breakdown with explanations and graphs.
+- **Result**: dual polling-rate and delivery-score gauges, the same scrollable/zoomable interval band graph as Mouse, the 0–10 score breakdown bars, **Host & Activity Telemetry**, and **During this run**: what else was busy on your PC at the same time. Context, never a cause and never part of the score.
+- **Timeline**: unified 3-lane Motion, Buttons and Delta ms signal trace with zoom.
 - Measurement regimes: mark a run as Host Baseline, Desktop Load or Gaming Load Stress. Runs under different loads are never ranked against each other.
 
 **System.**
@@ -202,7 +205,7 @@ General
 
 ## How this was built
 
-- InputLab is my design: what it measures, how it scores, and the rule that it never shows a number it cannot stand behind. I write the code together with Claude Code, Anthropic's coding assistant. The decisions and the testing are mine, much of the code is AI-written, and I think you should know that.
+- InputLab is my design: what it measures, how it scores, and the rule that it never shows a number it cannot stand behind. I write the code together with AI coding assistants. The decisions and the testing are mine, much of the code is AI-written, and I think you should know that.
 - The code that changes Windows or runs with administrator rights is the part that gets reviewed hardest. Every write saves the original first. The only part that talks to the internet is the update, and only as [Is it safe?](#is-it-safe) says.
 - It is closed-source, by choice. The public repository holds the download, this README, the license and the release notes. What you can check yourself is in [Is it safe?](#is-it-safe) and in the list of [what it changes](#what-inputlab-changes-on-your-pc).
 - The USB checks follow a written catalogue of rules, each with its source. Where there is no published evidence for a common piece of advice, the app says so instead of repeating it.
@@ -224,7 +227,7 @@ InputLab is free, and it stays free. If it helped you, a voluntary donation help
 **[paypal.me/AKrstic43](https://paypal.me/AKrstic43)**
 
 - Nothing is unlocked by donating. Every feature is free for everyone.
-- In the app, the **♥ Support** button at the top right opens a small window with the same link. **Open PayPal** opens it in your web browser, **Copy link** copies it. It never pops up by itself.
+- In the app, the **♥ Support** tab in the left rail shows the same link. **Open PayPal** opens it in your web browser, **Copy link** copies it. It never pops up by itself.
 - On GitHub, the **Sponsor** button at the top of this repository leads to the same link.
 
 A bug report or a run from a device I do not own helps just as much.

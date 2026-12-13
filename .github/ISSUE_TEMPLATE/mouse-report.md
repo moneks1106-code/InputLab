@@ -6,8 +6,7 @@ labels: ''
 assignees: ''
 ---
 
-<!-- Thanks for testing! So far one wireless mouse on an 8000 Hz receiver has been tested, so every other mouse,
-     receiver and connection is especially welcome. -->
+<!-- Thanks for testing! Every mouse, receiver and connection report helps improve InputLab. -->
 
 **Mouse model:** <!-- e.g. Razer Viper V3 Pro, Logitech G Pro X Superlight 2, Zowie EC2-CW -->
 
@@ -15,12 +14,12 @@ assignees: ''
 
 **Report rate set in its software:** <!-- e.g. 1000 / 4000 / 8000 Hz -->
 
-**InputLab version and Windows version:** <!-- e.g. 1.0.0 on Windows 11 24H2 -->
+**InputLab version and Windows version:** <!-- e.g. 2.0.0 on Windows 11 24H2 / 25H2 -->
 
 ### Mouse Motion result
 
-<!-- Run Mouse Motion (keep moving the mouse in circles for the whole test) with your mouse selected.
-     Please give the score and the report rate - or a screenshot of the result card. -->
+<!-- Run Mouse Motion (10s: keep moving the mouse in circles for the whole test).
+     Please give the score and the report rate - or a screenshot of the Result tab. -->
 
 - Score:
 - Report rate:
@@ -28,15 +27,15 @@ assignees: ''
 
 ### USB map / Wireless (optional)
 
-<!-- What the System › USB map and the Wireless level said about your mouse or receiver (a screenshot helps),
+<!-- What the System › USB map and the Wireless tab said about your mouse or receiver (a screenshot helps),
      and whether a before / after changed anything. -->
 
 ### Exported report
 
-<!-- Click "Export report…" after the run and attach the .md file (or paste it). It lists the mouse, the results
+<!-- Click "Export" after the run and attach the .md file (or paste it). It lists the mouse, the results
      and some PC context - no user or computer name. Please have a quick look before you post it. -->
 
 ### What happened / what did you expect? (for problems)
 
-<!-- Steps, what you saw, what you expected. If the app closed right after starting, please name the overlays or
-     security tools that were running. -->
+<!-- Steps, what you saw, what you expected. A screenshot of the Mouse Result, Timeline or USB Timing tab helps.
+     If the app closed right after starting, please name the overlays or security tools that were running. -->

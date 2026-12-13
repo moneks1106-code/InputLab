@@ -17,13 +17,13 @@ assignees: ''
 
 **Device picker entry:** <!-- copy the controller's line from the device picker, e.g. "... VID:045E PID:02FF [IG_00] · USB" -->
 
-**InputLab version and Windows version:** <!-- e.g. 1.0.0 on Windows 11 24H2 -->
+**InputLab version and Windows version:** <!-- e.g. 2.0.0 on Windows 11 24H2 / 25H2 -->
 
 ### Stick Motion result
 
-<!-- Run Stick Motion (rotate both sticks in full circles for the whole test) with your controller selected
-     (not "All controllers"). Please give the score, the report rate (f_nom) and the report mode
-     (streaming / change-driven) - or a screenshot of the Basic result card. -->
+<!-- Run Stick Motion (10s: rotate both sticks in full circles for the whole test) with your controller selected.
+     Please give the score, the report rate (f_nom) and the report mode (streaming / change-driven) - or a
+     screenshot of the Result tab. -->
 
 - Score:
 - Report rate (f_nom):
@@ -35,10 +35,10 @@ assignees: ''
 
 ### Exported report
 
-<!-- Click "Export report" after the run and attach the .md file (or paste it). It lists the controller, the results
+<!-- Click "Export" after the run and attach the .md file (or paste it). It lists the controller, the results
      and some PC context - no user or computer name. Please have a quick look before you post it. -->
 
 ### What happened / what did you expect? (for problems)
 
-<!-- Steps, what you saw, what you expected. A screenshot of the Controller page helps for live-view issues.
+<!-- Steps, what you saw, what you expected. A screenshot of the Pad Live or Result tab helps.
      If the app closed right after starting, please name the overlays or security tools that were running. -->
