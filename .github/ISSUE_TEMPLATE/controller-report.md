@@ -17,7 +17,7 @@ assignees: ''
 
 **Device picker entry:** <!-- copy the controller's line from the device picker, e.g. "... VID:045E PID:02FF [IG_00] · USB" -->
 
-**InputLab version and Windows version:** <!-- e.g. 2.0.0 on Windows 11 24H2 / 25H2 -->
+**InputLab version and Windows version:** <!-- e.g. 2.1.0 on Windows 11 24H2 / 25H2 -->
 
 ### Stick Motion result
 

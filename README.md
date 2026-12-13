@@ -6,7 +6,7 @@ Most testers print one number, the polling rate. That number usually looks fine 
 
 I build it alone, in my spare time. It started as a mouse tester, then came a controller tester, and since October 2026 both are one app. A lot of what is in it today exists because people ran it on their own PCs and told me what they saw, what confused them and where it was wrong.
 
-**Version 2.0.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
+**Version 2.1.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm).
 
@@ -184,7 +184,7 @@ General
 - **Assign buttons…**: map a generic pad's extra buttons to L4, R4, L5, R5, Share, Guide, Touchpad or Mute.
 - Quick tests (10 s each behind the fullscreen measurement shield, jumping straight to **Result** when done):
   - **Stick Motion** (10 s): rotate both sticks. Gives the delivery score.
-  - **Idle Drift** (10 s): put the controller down. Stick noise, centre offset, drift, ghost presses.
+  - **Idle Drift** (10 s): put the controller down. Stick noise, centre offset, trigger rest noise and ghost presses (drift slope is shown informationally because rating it requires 30 s or more).
   - **Button Burst** (10 s): tap A as fast as you can. Press durations and chatter.
   - **Trigger Sweep** (10 s): pull the triggers slowly. Range, resolution, start deadzone.
   - **Stick Range** (10 s): circle each stick along its edge. Circularity, outer range, centre repeatability.

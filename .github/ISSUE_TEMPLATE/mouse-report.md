@@ -14,7 +14,7 @@ assignees: ''
 
 **Report rate set in its software:** <!-- e.g. 1000 / 4000 / 8000 Hz -->
 
-**InputLab version and Windows version:** <!-- e.g. 2.0.0 on Windows 11 24H2 / 25H2 -->
+**InputLab version and Windows version:** <!-- e.g. 2.1.0 on Windows 11 24H2 / 25H2 -->
 
 ### Mouse Motion result
 
