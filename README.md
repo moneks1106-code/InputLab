@@ -6,7 +6,7 @@ Most testers print one number, the polling rate. That number usually looks fine 
 
 I build it alone, in my spare time. It started as a mouse tester, then came a controller tester, and since October 2026 both are one app. A lot of what is in it today exists because people ran it on their own PCs and told me what they saw, what confused them and where it was wrong.
 
-**Version 2.2.1.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
+**Version 2.2.2.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm).
 
@@ -34,11 +34,12 @@ Windows SmartScreen will probably say "Windows protected your PC" the first time
 A telemetry cockpit with a navigation rail on the left (crisp native vector scaling across 1080p, 1440p, 4K, ultrawide and mixed-DPI monitors, plus calm hover info boxes that explain technical terms after the mouse rests still for 2 seconds):
 
 - **Home** is the page it opens on: your PC at a glance. Hardware, the Windows settings that matter for games and low latency, your drivers, and a small view of your USB devices, your cores and your last runs. Every rating says where it comes from (Microsoft, Windows, a measurement, or my own pick). Home only reads.
-- **Pad (Controller)** shows an interactive Xbox / PlayStation controller visualizer lighting every button, both sticks and triggers live, dual stick circularity radars, and five 10-second guided tests for delivery, stick drift, range and circularity, triggers and buttons.
-- **Mouse** runs the 10-second **Mouse Motion** delivery score (1 to 10) behind an exclusive fullscreen measurement shield, with dual polling-rate and stability gauges, interval band graph, 0–10 score breakdown bars, an interactive illuminated M1–M5 **Buttons** switch & bounce tester, **Timeline**, **Compare**, and optional 3-lane **USB timing** showing whether a late report was already late at the USB controller or got held up inside Windows.
-- **System** has three views. The **USB map** draws an interactive Bezier topology of every controller, hub, socket and device. **Interrupts** shows which CPU core handles which device, measures whether your mouse's USB work has to wait behind another driver, and lets you drag devices to other cores, with an undo. **Power** lists the power-saving settings people blame for input problems, says what is actually known about each, and can switch them with one click and put them back.
+- **Pad (Controller)** starts on **Auto Hz** at each launch and shows an interactive Xbox / PlayStation controller visualizer lighting every button, both sticks and triggers live, dual stick circularity radars, and five 10-second guided tests for delivery, stick drift, range and circularity, triggers and buttons.
+- **Mouse** starts on **Auto Hz** at each launch and runs the 10-second **Mouse Motion** delivery score (1 to 10) behind an exclusive fullscreen measurement shield (using native OS cursor hiding automatically on AMD Radeon desktop graphics cards), with dual polling-rate and stability gauges, interval band graph, 0–10 score breakdown bars, an interactive illuminated M1–M5 **Buttons** switch & bounce tester, **Timeline**, **Compare**, and optional 3-lane **USB timing** showing whether a late report was already late at the USB controller or got held up inside Windows.
+- **System** has three views. The **USB map** draws an interactive Bezier topology of every controller, hub, socket and device, separating pluggable sockets and case headers from internal or chip-only ports where no mouse can be plugged in. **Interrupts** shows which CPU core handles which device, measures whether your mouse's USB work has to wait behind another driver, and lets you drag devices to other cores, with an undo. **Power** lists the power-saving settings people blame for input problems, says what is actually known about each, and can switch them with one click and put them back.
 - **Wireless** is for a receiver that stutters: its path into the PC, the Wi-Fi around you, Bluetooth, and what the dropout pattern of your last run fits.
 - **Themes, Language & Support** each have their own dedicated tab on the left rail: **14 instant themes** starting in **Windows 11 Dark** by default (8 dark cockpit themes, Windows 11 Dark & Light, plus classic Windows 95, XP, Vista and Windows 7 themes), **11 languages**, and the voluntary support link.
+- **Save PNG & Copy PNG** sit in the bottom-right footer on every page and capture a crisp 2× high-resolution screenshot of the entire InputLab view without window borders or the taskbar.
 
 Every run is saved on your PC. **Compare** ranks your runs only against runs that are comparable (same device, same test, same setup), so you can try a port, a rate or a setting and see whether it changed anything on your PC.
 
@@ -170,7 +171,7 @@ General
 
 **Mouse.**
 
-- Quick test: 10-second **Mouse Motion** behind the exclusive fullscreen measurement shield (the delivery score, jumping straight to **Result** when done).
+- Quick test: starts on **Auto Hz** at every launch and runs 10-second **Mouse Motion** behind the exclusive fullscreen measurement shield (using native OS cursor hiding automatically on AMD Radeon desktop graphics cards, jumping straight to **Result** when done).
 - **Result**: dual polling-rate and stability gauges (pre-updating to your selected Target Hz), the scrollable/zoomable interval band graph (solid target line, slot line, `p1–p99` band, median line and burst dots), the 0–10 score breakdown bars beside it, and **During this run**: what else was busy on your PC at the same time. That part is context, never a cause and never part of the score.
 - **Buttons**: interactive illuminated M1–M5 switch and scroll-wheel visualizer with click rate and `< 15 ms` double-click bounce/chatter counter.
 - **Timeline**: every interval of the run; **Show longest gap** jumps to the worst one.
@@ -182,7 +183,7 @@ General
 - **Live**: interactive illuminated Xbox / PlayStation controller graphic with button labels Auto / Xbox / PlayStation / Nintendo / Generic and dual live stick circularity radars.
 - **Separate LT/RT**: Xbox-style pads report both triggers on one shared axis in Windows' generic input path; one click turns on XInput so both show separately.
 - **Assign buttons…**: map a generic pad's extra buttons to L4, R4, L5, R5, Share, Guide, Touchpad or Mute.
-- Quick tests (10 s each behind the fullscreen measurement shield, jumping straight to **Result** when done):
+- Quick tests (starting on **Auto Hz** at every launch; 10 s each behind the fullscreen measurement shield, jumping straight to **Result** when done):
   - **Stick Motion** (10 s): rotate both sticks. Gives the delivery score.
   - **Idle Drift** (10 s): put the controller down. Stick noise, centre offset, trigger rest noise and ghost presses (drift slope is shown informationally because rating it requires 30 s or more).
   - **Button Burst** (10 s): tap A as fast as you can. Press durations and chatter.
@@ -195,13 +196,13 @@ General
 
 **System.**
 
-- **USB map**: every USB controller, hub, socket and device, with link speed and how often each device is polled. One sentence on top says how things stand, a list says what to check and why, with its source. No score. Re-plug a device and the map reads itself again.
+- **USB map**: every USB controller, hub, socket and device, with link speed, how often each device is polled, and a legend separating pluggable sockets and case headers from fixed internal or chip-only ports where you cannot plug a mouse in. One sentence on top says how things stand, a list says what to check and why, with its source. No score. Re-plug a device and the map reads itself again.
 - **Interrupts**: a tile per CPU core with the devices expected there. **Measure** runs Mouse Motion for 10 seconds while Windows records its interrupts, then shows on which core your mouse's USB work ran, how long it waited and behind which driver. The driver check under it goes through the run's gaps one by one. **Edit layout** lets you drag devices onto cores, **Suggest a layout** fills in the layout by the rules when a measurement found a driver in your mouse's way; where your graphics card, network card or the USB controller of your mouse or keyboard sits on Windows' default or core 0, it fills in the layout by the rules and says that it was not measured; otherwise it suggests nothing. **Write and restart…** applies it, and **Undo the change** puts everything back.
 - **Power**: USB selective suspend, USB 3 and PCI Express link power management, processor states, core parking, Energy Saver and whether Windows may switch your input devices off. Each with what it does, what is known about it, and a button with **Restore**; **Restore all** puts back everything InputLab changed there at once.
 
 **Wireless.** Pick your receiver, answer two questions (where is the socket, what is plugged in next to it), and read what fits. **Before / after** puts two runs side by side.
 
-**Compare, export, import.** Compare says how many runs it used and why it left others out. **Export report** writes a Markdown report of a run that you can post. Every quick test is also saved as a session file with a `_metrics.csv` next to it in `Documents\InputLab`. If you used AleksMouseTester or AleksControllerTester before, **Import** copies your old runs in; the old files are only read.
+**Compare, export, import.** Compare says how many runs it used and why it left others out. **Export report** writes a Markdown report of a run that you can post. Every quick test is also saved as a session file with a `_metrics.csv` next to it in `Documents\InputLab`. If you used AleksMouseTester or AleksControllerTester before, **Import** copies your old runs in; the old files are only read. **Save PNG** and **Copy PNG** in the bottom-right footer on every page save or copy a clean 2× high-resolution screenshot of the full InputLab view.
 
 ## How this was built
 
